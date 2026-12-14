@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dulcis in Fundo | Service Management</title>
+<style>
+:root{--ink:#2b1e2f;--cream:#fbf5ea;--gold:#c8912e;--card:#fff;--free:#1f7a4c;--free-bg:#e7f5ed;--busy:#b83227;--busy-bg:#fdeceb;--bill:#a97612;--bill-bg:#fff6df}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:var(--cream);color:var(--ink);padding:24px}
+.wrap{max-width:1160px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+header a{color:var(--ink);font-weight:bold}
+.badge{background:#f3e7cf;padding:6px 12px;border-radius:999px;font-size:.85rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:22px}
+.kpi{background:var(--card);border-radius:12px;padding:14px;box-shadow:0 3px 10px #0001}
+.kpi span{display:block;font-size:.8rem;color:#665869}
+.kpi b{display:block;font-size:1.5rem;color:var(--gold);margin-top:4px}
+.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:start}
+.panel{background:var(--card);border-radius:14px;padding:18px;box-shadow:0 4px 14px #0001}
+.tables{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.t-btn{border:1px solid #ddd;border-radius:10px;padding:12px 8px;cursor:pointer;text-align:center;font-family:Georgia,serif}
+.t-btn.free{background:var(--free-bg);color:var(--free)}
+.t-btn.busy{background:var(--busy-bg);color:var(--busy)}
+.t-btn.bill{background:var(--bill-bg);color:var(--bill)}
+.t-btn.active{outline:3px solid var(--ink)}
+.t-btn strong,.t-btn small{display:block}
+.t-btn small{font-size:.75rem;margin-top:3px}
+label{display:block;font-size:.85rem;margin:12px 0 5px;font-weight:bold}
+select,button.btn{width:100%;padding:9px 11px;border-radius:8px;border:1px solid #d5cbb9;font-family:Georgia,serif;font-size:.92rem}
+button.btn{background:var(--ink);color:var(--cream);border:none;cursor:pointer;margin-top:10px}
+button.btn.gold{background:var(--gold);color:#fff}
+button.btn.soft{background:#6d5b73}
+ul{list-style:none;margin-top:10px}
+li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #e6dfd2;font-size:.9rem}
+.staff{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.staff div{background:#faf6ee;border-radius:8px;padding:8px 10px;font-size:.85rem}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.tables{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Dulcis in Fundo — Service Management</h1>
+      <p style="font-size:.9rem;color:#665869">12 Tables (48 Seats) • Mood Orders • Staff &amp; Turnover Stats</p>
+    </div>
+    <div>
+      <span class="badge" id="dbStatus">Storage: Local (Firebase ready)</span>
+      <a href="index.html" style="margin-left:12px">← Back to Website</a>
+    </div>
+  </header>
+
+  <section class="kpis">
+    <div class="kpi"><span>Occupied Tables</span><b id="kOccupied">0 / 12</b></div>
+    <div class="kpi"><span>Occupancy Rate</span><b id="kRate">0%</b></div>
+    <div class="kpi"><span>Closed Tables</span><b id="kClosed">0</b></div>
+    <div class="kpi"><span>Table Turnover</span><b id="kTurnover">0.00x</b></div>
+    <div class="kpi"><span>Total Revenue</span><b id="kRevenue">€0</b></div>
+  </section>
+
+  <div class="grid">
+    <section class="panel">
+      <h3>Floor Plan</h3>
+      <p style="font-size:.82rem;color:#665869;margin-top:4px">Green: Free • Red: Occupied • Amber: Bill Requested</p>
+      <div class="tables" id="tablesBox"></div>
+
+      <h3 style="margin-top:20px">Service Staff on Duty</h3>
+      <div class="staff" id="staffBox"></div>
+    </section>
+
+    <section class="panel">
+      <h3 id="tTitle">Table 1</h3>
+
+      <label for="moodSel">Guest Mood</label>
+      <select id="moodSel">
+        <option>Happy</option>
+        <option>Calm</option>
+        <option>Energetic</option>
+        <option>Cozy</option>
+      </select>
+
+      <label for="waiterSel">Assigned Server</label>
+      <select id="waiterSel">
+        <option value="Chloe">Chloe (Floor 1)</option>
+        <option value="Lucas">Lucas (Floor 2)</option>
+        <option value="Amelie">Amelie (Floor 3)</option>
+      </select>
+
+      <label for="dishSel">Add Menu Item</label>
+      <select id="dishSel">
+        <option value="Mango Salad|9">Mango Salad (€9)</option>
+        <option value="Lemon Chicken|19">Lemon Chicken (€19)</option>
+        <option value="Passion Fruit Tart|8">Passion Fruit Tart (€8)</option>
+        <option value="Pumpkin Soup|9">Pumpkin Soup (€9)</option>
+        <option value="Mushroom Risotto|18">Mushroom Risotto (€18)</option>
+        <option value="Vanilla Panna Cotta|8">Vanilla Panna Cotta (€8)</option>
+        <option value="Spicy Tomato Soup|9">Spicy Tomato Soup (€9)</option>
+        <option value="Chilli Beef Bowl|21">Chilli Beef Bowl (€21)</option>
+        <option value="Berry Sorbet|7">Berry Sorbet (€7)</option>
+        <option value="Lentil Soup|8">Lentil Soup (€8)</option>
+        <option value="Homemade Lasagna|18">Homemade Lasagna (€18)</option>
+        <option value="Chocolate Soufflé|10">Chocolate Soufflé (€10)</option>
+      </select>
+
+      <button class="btn" id="addBtn">Add Order &amp; Seat Table</button>
+      <button class="btn soft" id="billBtn">Mark Bill Requested</button>
+      <button class="btn gold" id="closeBtn">Settle Bill &amp; Free Table</button>
+
+      <h4 style="margin-top:16px">Current Orders</h4>
+      <ul id="orderList"></ul>
+      <p style="margin-top:10px;font-weight:bold">Table Total: <span id="tTotal">€0</span></p>
+    </section>
+  </div>
+</div>
+
+<script type="module">
+// Optional Firebase Realtime Database configuration
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
+  projectId: "YOUR_PROJECT"
+};
+
+const TABLE_COUNT = 12;
+const SERVERS = ["Chloe", "Lucas", "Amelie"];
+let selectedId = 1;
+let dbRef = null;
+
+let state = {
+  closedCount: 0,
+  closedRevenue: 0,
+  tables: Array.from({ length: TABLE_COUNT }, (_, i) => ({
+    id: i + 1,
+    status: "free",
+    mood: "Happy",
+    server: SERVERS[i % SERVERS.length],
+    orders: []
+  }))
+};
+
+async function initStorage() {
+  if (!firebaseConfig.databaseURL || firebaseConfig.databaseURL.includes("YOUR_PROJECT")) {
+    const raw = localStorage.getItem("dulcis_lyon_service");
+    if (raw) state = JSON.parse(raw);
+    render();
+    return;
+  }
+  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
+  const { getDatabase, ref, set, onValue } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js");
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+  dbRef = ref(db, "dulcis_lyon_service");
+  document.getElementById("dbStatus").textContent = "Storage: Firebase Realtime DB";
+  onValue(dbRef, snap => {
+    if (snap.exists()) { state = snap.val(); render(); }
+    else { set(dbRef, state); }
+  });
+}
+
+async function saveState() {
+  localStorage.setItem("dulcis_lyon_service", JSON.stringify(state));
+  if (dbRef) {
+    const { set } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js");
+    await set(dbRef, state);
+  }
+  render();
+}
+
+const sumTable = t => (t.orders || []).reduce((s, o) => s + Number(o.price), 0);
+
+function render() {
+  const box = document.getElementById("tablesBox");
+  box.innerHTML = "";
+  let occupied = 0, activeRev = 0;
+
+  state.tables.forEach(t => {
+    if (t.status !== "free") occupied++;
+    activeRev += sumTable(t);
+
+    const btn = document.createElement("button");
+    btn.className = `t-btn ${t.status} ${t.id === selectedId ? "active" : ""}`;
+    const info = t.status === "free" ? "Free" : t.status === "bill" ? "Bill" : `€${sumTable(t)}`;
+    btn.innerHTML = `<strong>T${t.id}</strong><small>${info}</small><small>${t.mood} • ${t.server}</small>`;
+    btn.onclick = () => { selectedId = t.id; syncInputs(); render(); };
+    box.appendChild(btn);
+  });
+
+  document.getElementById("kOccupied").textContent = `${occupied} / ${TABLE_COUNT}`;
+  document.getElementById("kRate").textContent = `${Math.round((occupied / TABLE_COUNT) * 100)}%`;
+  document.getElementById("kClosed").textContent = state.closedCount;
+  document.getElementById("kTurnover").textContent = `${((state.closedCount + occupied) / TABLE_COUNT).toFixed(2)}x`;
+  document.getElementById("kRevenue").textContent = `€${state.closedRevenue + activeRev}`;
+
+  document.getElementById("staffBox").innerHTML = SERVERS.map(name => {
+    const activeTables = state.tables.filter(t => t.server === name && t.status !== "free").map(t => `T${t.id}`);
+    return `<div><b>${name}</b><br><span style="color:#665869">${activeTables.length ? "Tables: " + activeTables.join(", ") : "Available"}</span></div>`;
+  }).join("");
+
+  const cur = state.tables.find(t => t.id === selectedId);
+  document.getElementById("tTitle").textContent = `Table ${cur.id} (${cur.status.toUpperCase()})`;
+  document.getElementById("orderList").innerHTML = (cur.orders || []).length
+    ? cur.orders.map(o => `<li><span>${o.name}</span><b>€${o.price}</b></li>`).join("")
+    : `<li style="color:#777">No active items</li>`;
+  document.getElementById("tTotal").textContent = `€${sumTable(cur)}`;
+}
+
+function syncInputs() {
+  const cur = state.tables.find(t => t.id === selectedId);
+  document.getElementById("moodSel").value = cur.mood;
+  document.getElementById("waiterSel").value = cur.server;
+}
+
+document.getElementById("moodSel").onchange = e => {
+  state.tables.find(t => t.id === selectedId).mood = e.target.value;
+  saveState();
+};
+document.getElementById("waiterSel").onchange = e => {
+  state.tables.find(t => t.id === selectedId).server = e.target.value;
+  saveState();
+};
+document.getElementById("addBtn").onclick = () => {
+  const [name, price] = document.getElementById("dishSel").value.split("|");
+  const cur = state.tables.find(t => t.id === selectedId);
+  cur.status = "busy";
+  cur.orders = cur.orders || [];
+  cur.orders.push({ name, price: Number(price) });
+  saveState();
+};
+document.getElementById("billBtn").onclick = () => {
+  const cur = state.tables.find(t => t.id === selectedId);
+  if ((cur.orders || []).length) { cur.status = "bill"; saveState(); }
+};
+document.getElementById("closeBtn").onclick = () => {
+  const cur = state.tables.find(t => t.id === selectedId);
+  const total = sumTable(cur);
+  if (total > 0) { state.closedRevenue += total; state.closedCount += 1; }
+  cur.status = "free";
+  cur.orders = [];
+  saveState();
+};
+
+syncInputs();
+initStorage();
+</script>
+</body>
+</html>
