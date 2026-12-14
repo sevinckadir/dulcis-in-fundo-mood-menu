@@ -1,224 +1,40 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dulcis in Fundo | Mood Menu Restaurant, Lyon</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#35111f"><meta name="description" content="Dulcis in Fundo — every mood deserves a flavor. An intimate, fictional mood-led dining concept.">
+<title>Dulcis in Fundo — Every mood deserves a flavor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#2b1e2f;--cream:#fbf5ea;--gold:#c8912e;--card:#fff;--accent:#3d2b42}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Georgia,serif;background:var(--cream);color:var(--ink);line-height:1.65}
-nav{position:sticky;top:0;background:var(--ink);display:flex;flex-wrap:wrap;justify-content:center;gap:22px;padding:12px;z-index:2}
-nav a{color:var(--cream);text-decoration:none;font-size:.95rem}
-nav a:hover{color:var(--gold)}
-header{text-align:center;padding:48px 16px 30px}
-header svg{width:200px;height:200px}
-h1{font-size:2.6rem}
-h2{font-size:1.8rem;text-align:center;margin-bottom:22px}
-h2::after{content:"";display:block;width:60px;height:3px;background:var(--gold);margin:8px auto 0}
-.slogan{font-style:italic;color:var(--gold);font-size:1.3rem}
-section{max-width:1000px;margin:0 auto;padding:44px 16px;scroll-margin-top:50px}
-.lead{max-width:720px;margin:0 auto;text-align:center}
-.mood-filter{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px 0 16px}
-.mood-btn{border:1px solid var(--ink);background:var(--card);color:var(--ink);padding:8px 16px;border-radius:999px;cursor:pointer;font-family:Georgia,serif}
-.mood-btn.active,.mood-btn:hover{background:var(--ink);color:var(--cream)}
-.rec-box{background:#fff8ec;border-left:4px solid var(--gold);padding:12px 16px;border-radius:8px;margin-bottom:20px;font-size:.95rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-.card{background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 4px 14px #0001;display:flex;flex-direction:column}
-.card .info{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
-.price{color:var(--gold);font-weight:bold;margin-top:auto}
-.photo{aspect-ratio:4/3;background:#eadfca;overflow:hidden}
-.photo img{width:100%;height:100%;object-fit:cover;display:block}
-.mood{margin:30px 0 12px;padding:8px 16px;border-left:8px solid var(--c);font-size:1.35rem}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;text-align:center}
-.stats div{background:var(--card);border-radius:14px;padding:18px;box-shadow:0 3px 10px #0001}
-.stats b{display:block;font-size:2rem;color:var(--gold)}
-.video{aspect-ratio:16/9;background:var(--ink);color:var(--cream);display:flex;align-items:center;justify-content:center;border-radius:14px;overflow:hidden;padding:16px;text-align:center}
-.video iframe{width:100%;height:100%;border:0}
-footer{background:var(--ink);color:var(--cream);text-align:center;padding:26px 16px;font-size:.9rem}
-</style>
-</head>
-<body>
-<nav>
-  <a href="#story">Our Story</a>
-  <a href="#menu">Mood Menu</a>
-  <a href="#restaurant">Restaurant</a>
-  <a href="#gallery">Gallery</a>
-  <a href="#video">Video</a>
-  <a href="#contact">Contact</a>
-</nav>
-
-<header>
-<svg viewBox="0 0 200 200" role="img" aria-label="Dulcis in Fundo logo">
-  <circle cx="100" cy="100" r="94" fill="#fff" stroke="#2b1e2f" stroke-width="4"/>
-  <circle cx="100" cy="100" r="78" fill="none" stroke="#c8912e" stroke-width="1.5"/>
-  <circle cx="70" cy="58" r="7" fill="#f2c230"/><circle cx="90" cy="50" r="7" fill="#4a90c2"/><circle cx="110" cy="50" r="7" fill="#d64545"/><circle cx="130" cy="58" r="7" fill="#ec8a3c"/>
-  <text x="100" y="94" text-anchor="middle" font-family="Georgia" font-style="italic" font-size="30" fill="#2b1e2f">Dulcis</text>
-  <text x="100" y="118" text-anchor="middle" font-family="Georgia" font-size="17" fill="#2b1e2f">in Fundo</text>
-  <path d="M52 134 Q100 178 148 134" fill="none" stroke="#c8912e" stroke-width="7" stroke-linecap="round"/>
-</svg>
-<h1>Dulcis in Fundo</h1>
-<p class="slogan">Come as you feel, leave sweeter.</p>
-<p>A mood menu restaurant in Lyon, France</p>
-</header>
-
-<section id="story">
-<h2>The Story Behind Our Logo</h2>
-<p class="lead">Rooted in the Latin phrase meaning "the sweetest part comes last," our emblem reflects a simple promise: even a heavy day can end on a bright note. Four distinct dots mark the emotional rhythms our kitchen cooks for—joyful, peaceful, driven, and warm—while the golden arc beneath the lettering mirrors both a finishing glaze and a parting smile.</p>
-</section>
-
-<section id="menu">
-<h2>Mood Menu</h2>
-<p class="lead">Pick the mood that fits your evening and explore a starter, main, and dessert curated around that feeling.</p>
-
-<div class="mood-filter" id="moodFilter">
-  <button class="mood-btn active" data-mood="All">All Moods</button>
-  <button class="mood-btn" data-mood="Happy">Happy</button>
-  <button class="mood-btn" data-mood="Calm">Calm</button>
-  <button class="mood-btn" data-mood="Energetic">Energetic</button>
-  <button class="mood-btn" data-mood="Cozy">Cozy</button>
-</div>
-
-<div class="rec-box" id="moodRec">
-  <strong>Pairing Suggestion:</strong> Select any mood above to highlight matching courses and see a tailored evening suggestion.
-</div>
-
-<div id="menuList"></div>
-</section>
-
-<section id="restaurant">
-<h2>Our Restaurant</h2>
-<div class="stats">
-  <div><b>150 m²</b>restaurant area</div>
-  <div><b>12</b>tables (48 seats)</div>
-  <div><b>8</b>employees</div>
-  <div><b>~100</b>guests per day</div>
-</div>
-<p class="lead" style="margin-top:22px">Floor and kitchen team (8 staff): 1 chef-owner, 1 sous-chef, 1 pastry chef, 1 kitchen assistant, 3 waiters, and 1 host.</p>
-
-<h2 style="margin-top:40px">Chef &amp; Owner: Gülsev</h2>
-<p class="lead">Gülsev leads Dulcis in Fundo with the belief that appetite and emotion travel together. Working out of Lyon, she pairs classic French technique with sun-warmed Mediterranean accents and personally checks every dessert before doors open for dinner.</p>
-</section>
-
-<section id="gallery">
-<h2>Inside &amp; Outside</h2>
-<div class="grid">
-  <div class="card">
-    <div class="photo"><img data-img="outside" alt="Exterior of Dulcis in Fundo"></div>
-    <div class="info"><h4>Exterior</h4><p>Inviting Lyon street facade with warm lighting.</p></div>
-  </div>
-  <div class="card">
-    <div class="photo"><img data-img="inside-dining" alt="Dining room of Dulcis in Fundo"></div>
-    <div class="info"><h4>Dining Room</h4><p>Intimate 12-table layout designed for unhurried meals.</p></div>
-  </div>
-  <div class="card">
-    <div class="photo"><img data-img="inside-kitchen" alt="Open kitchen of Dulcis in Fundo"></div>
-    <div class="info"><h4>Open Kitchen</h4><p>Live plating and pastry preparation in full view.</p></div>
-  </div>
-</div>
-</section>
-
-<section id="video">
-<h2>Watch Our Story</h2>
-<div class="video" id="player">Promotional video (max 2 mins) — add your YouTube video ID in YOUTUBE_ID.</div>
-</section>
-
-<section id="contact">
-<h2>Location &amp; Contact</h2>
-<p class="lead">
-  12 Rue de la Douceur, 69002 Lyon, France<br>
-  Phone: +33 4 65 71 00 12<br>
-  E-mail: hello@dulcisinfundo.example<br>
-  Tuesday to Sunday, 12:00–15:00 and 18:30–23:00
-</p>
-</section>
-
-<footer>Dulcis in Fundo is a fictional restaurant created for a student project.</footer>
-
+:root{--wine:#35111f;--wine2:#571f32;--cream:#f6f0e7;--paper:#fffdf9;--gold:#b58b54;--muted:#766d68;--line:#e8ded2;--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:78px}body{margin:0;background:var(--cream);color:var(--wine);font:16px/1.65 var(--sans)}a{color:inherit}button{font:inherit}.topbar{position:sticky;top:0;z-index:10;background:rgba(53,17,31,.97);color:white;display:flex;align-items:center;justify-content:space-between;padding:12px max(5vw,20px);gap:20px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 17px var(--serif);letter-spacing:.04em}.brand-mark{width:36px;height:36px;border:1px solid #c8a26d;border-radius:50%;display:grid;place-items:center;color:#d9bd92;font:italic 19px var(--serif)}nav{display:flex;gap:24px;align-items:center}nav a{text-decoration:none;font-size:13px;color:#f7eee4}nav a:hover{color:#d9bd92}.nav-cta,.button{display:inline-block;text-decoration:none;border:1px solid var(--gold);background:var(--gold);color:#25100f;padding:11px 18px;font-size:12px;letter-spacing:.1em;text-transform:uppercase}.nav-cta{padding:8px 13px}.hero{min-height:670px;display:grid;grid-template-columns:1.05fr .95fr;background:var(--wine);color:#fff}.hero-copy{padding:clamp(60px,10vw,140px) 7vw;display:flex;flex-direction:column;justify-content:center}.eyebrow{text-transform:uppercase;letter-spacing:.2em;font-size:11px;color:#d5b887}.hero h1{font:500 clamp(48px,7vw,88px)/1.02 var(--serif);margin:20px 0}.hero h1 em{color:#d8bc93;font-weight:500}.hero p{max-width:480px;color:#e6d9d2}.hero-actions{display:flex;gap:16px;align-items:center;margin-top:25px}.text-link{color:#f4e9d6;font-size:13px}.hero-photo{min-height:440px;background:linear-gradient(90deg,var(--wine) 0%,transparent 35%),url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1400&q=85') center/cover}.section{padding:88px max(7vw,24px);max-width:1420px;margin:auto}.section-head{text-align:center;max-width:760px;margin:0 auto 42px}.section-head h2{font:500 clamp(34px,4.5vw,56px)/1.15 var(--serif);margin:10px 0 14px}.section-head p{color:var(--muted)}.story{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}.story-image{min-height:480px;background:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1100&q=85') center/cover}.story h2{font:500 48px/1.15 var(--serif)}.story p{color:var(--muted)}.brand-note{border-left:2px solid var(--gold);padding:5px 0 5px 18px;margin-top:25px}.mood-section{background:#eee5d9;max-width:none}.mood-section>.inner{max-width:1280px;margin:auto}.mood-tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:28px 0 38px}.mood-tab{border:1px solid #cbbca9;background:transparent;color:var(--wine);padding:10px 18px;border-radius:30px;cursor:pointer}.mood-tab[aria-pressed=true],.mood-tab:hover{background:var(--wine);color:white;border-color:var(--wine)}.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.dish{background:var(--paper)}.dish img{width:100%;height:235px;object-fit:cover;display:block}.dish-info{padding:19px}.dish-meta{display:flex;justify-content:space-between;gap:10px;font:500 21px var(--serif)}.dish p{font-size:13px;color:var(--muted);min-height:44px}.tag{font-size:10px;color:#806544;text-transform:uppercase;letter-spacing:.12em}.price{font-weight:700;white-space:nowrap}.stats{background:var(--wine);color:#fff}.stats .section-head p{color:#d8c8be}.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#75505b}.stat{background:var(--wine);text-align:center;padding:28px 15px}.stat strong{font:500 36px var(--serif);display:block;color:#d7ba8e}.stat span{font-size:12px;color:#e1d5cd}.split{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}.chef-card{background:var(--paper);padding:38px}.chef-card h3{font:500 34px var(--serif);margin:8px 0}.gallery{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:220px 220px;gap:12px}.gallery img{width:100%;height:100%;object-fit:cover}.gallery img:first-child{grid-row:span 2}.video-wrap{background:var(--wine);color:white;padding:50px;text-align:center}.video-wrap h2{font:500 42px var(--serif)}.video-frame{max-width:850px;margin:24px auto 0;aspect-ratio:16/9;background:#21121a;display:grid;place-items:center}.video-frame iframe,.video-frame video{width:100%;height:100%;border:0}.video-placeholder{padding:30px;color:#e6d9d2}.video-placeholder code{color:#e2c89d}.contact{background:#e9dfd3}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:38px}.contact-card{background:var(--paper);padding:28px}.contact-card p{color:var(--muted)}footer{background:#231019;color:#e5d9d0;padding:30px max(7vw,24px);font-size:12px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.fiction{font-size:11px;color:#bcaeaa}.smallcaps{text-transform:uppercase;letter-spacing:.16em;font-size:10px;color:var(--gold)}@media(max-width:760px){nav{gap:12px;flex-wrap:wrap;justify-content:flex-end}nav a{font-size:11px}.nav-cta{display:none}.hero{grid-template-columns:1fr}.hero-copy{padding:72px 8vw 45px}.hero-photo{min-height:340px}.story,.split,.contact-grid{grid-template-columns:1fr;gap:28px}.story-image{min-height:330px}.menu-grid{grid-template-columns:1fr 1fr}.stat-grid{grid-template-columns:1fr 1fr}.gallery{grid-template-columns:1fr 1fr;grid-template-rows:180px 180px 180px}.gallery img:first-child{grid-row:span 2}.video-wrap{padding:30px 18px}.section{padding:64px 22px}}@media(max-width:480px){.menu-grid{grid-template-columns:1fr}.dish img{height:220px}.brand{font-size:14px}.topbar{padding:10px 15px}.hero h1{font-size:54px}.hero-actions{align-items:flex-start;flex-direction:column}.gallery{grid-template-rows:150px 150px 150px}}
+</style></head><body>
+<header class="topbar"><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">D</span>DULCIS IN FUNDO</a><nav aria-label="Main navigation"><a href="#story">Our story</a><a href="#menu">Mood menu</a><a href="#restaurant">The restaurant</a><a href="#gallery">Gallery</a><a href="#contact">Visit</a><a class="nav-cta" href="#video">Watch film</a><a href="servis.html">Service desk ↗</a></nav></header>
+<main id="home"><section class="hero"><div class="hero-copy"><div class="eyebrow">A dining experience shaped by feeling</div><h1>Every mood<br>deserves <em>a flavor.</em></h1><p>Come as you are. Leave a little sweeter. Our menu follows the feeling you bring to the table, with thoughtful plates for bright days, quiet evenings and everything between.</p><div class="hero-actions"><a class="button" href="#menu">Find your mood</a><a class="text-link" href="#story">Discover our story ↓</a></div></div><div class="hero-photo" role="img" aria-label="An intimate restaurant table set for dinner"></div></section>
+<section class="section story" id="story"><div class="story-image" role="img" aria-label="Candlelit dining room"></div><div><div class="smallcaps">A name with a promise</div><h2>The sweetest part is still ahead.</h2><p><i>Dulcis in fundo</i> is a Latin expression: “the sweetest part comes last.” We chose it as a gentle reminder that a meal can change the pace of an evening. A familiar scent, a generous plate, a shared dessert: small things can bring us back to ourselves and to one another.</p><p>Our idea is simple. Choose by how you feel, and let the kitchen meet you there. Each dish is composed to offer a mood, not a rule.</p><div class="brand-note"><b>Our mark</b><br>The fine gold circle suggests a shared table; four small points stand for changing feelings, and the open curve is a smile that never quite closes. Its restraint reflects our belief that hospitality begins with attention.</div></div></section>
+<section class="section mood-section" id="menu"><div class="inner"><div class="section-head"><div class="smallcaps">The menu, by feeling</div><h2>What does today taste like?</h2><p>Choose a mood. Every plate below includes its key ingredients and a considered price. Menu imagery is illustrative inspiration for this student concept.</p></div><div class="mood-tabs" role="group" aria-label="Filter dishes by mood" id="moodTabs"></div><div class="menu-grid" id="menuGrid" aria-live="polite"></div></div></section>
+<section class="section stats" id="restaurant"><div class="section-head"><div class="smallcaps">The room</div><h2>Intimate by design.</h2><p>Planning figures for this fictional university project; service averages are targets, not measured live business data.</p></div><div class="stat-grid"><div class="stat"><strong>12</strong><span>tables</span></div><div class="stat"><strong>48</strong><span>seats</span></div><div class="stat"><strong>8</strong><span>planned team members</span></div><div class="stat"><strong>≈ 90</strong><span>daily guests at 1.9 turns</span></div></div><div class="section-head" style="margin:30px auto 0"><p>Approx. 150 m² · relaxed, attentive table service · 3 dining-room servers supported by a host and 4 kitchen team members.</p></div></section>
+<section class="section split"><div class="chef-card"><div class="smallcaps">The kitchen</div><h3>Made with feeling, finished with care.</h3><p>For the project, the chef-owner is presented as <b>Gülsev</b>. The identity and biography are fictionalized for coursework. Her stated philosophy is to pair seasonal produce and familiar comfort with a small, surprising detail—then let guests decide what the dish means to them.</p><p>No external awards, credentials or real employment history are claimed.</p></div><div><div class="smallcaps">Our service</div><h2 style="font:500 42px var(--serif)">A thoughtful welcome, from first hello to last spoon.</h2><p>Guests are invited to share a mood, not required to explain it. Our team offers suggestions, checks dietary needs and serves at an unhurried pace.</p><a class="text-link" style="color:var(--wine)" href="servis.html">Open the staff service desk →</a></div></section>
+<section class="section" id="gallery"><div class="section-head"><div class="smallcaps">A sense of place</div><h2>Gather around.</h2><p>Atmosphere and food studies for the imagined restaurant. Photos are editorial references, not documentary images of a real venue.</p></div><div class="gallery"><img loading="lazy" alt="Restaurant exterior at dusk" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80"><img loading="lazy" alt="Warmly lit restaurant interior" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80"><img loading="lazy" alt="Plated seasonal dinner" src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=80"><img loading="lazy" alt="Elegant table setting" src="https://images.unsplash.com/photo-1515003197210-e0cd7184f8b5?auto=format&fit=crop&w=800&q=80"><img loading="lazy" alt="Dessert served at a restaurant" src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=800&q=80"></div></section>
+<section class="video-wrap" id="video"><div class="smallcaps">A short introduction</div><h2>Meet Dulcis in Fundo</h2><p>Promotional film, up to two minutes</p><div class="video-frame" id="videoFrame"><div class="video-placeholder">The promotional video is not yet supplied.<br>To embed it, replace <code>VIDEO_URL</code> in this page with a YouTube or Vimeo video URL, or set <code>VIDEO_URL</code> to the path of an MP4 file hosted in this repository. Keep the finished film under 2 minutes.</div></div></section>
+<section class="section contact" id="contact"><div class="section-head"><div class="smallcaps">Visit & reservations</div><h2>Imagine your evening here.</h2><p>All contact and location details below are fictional project details, not a verified operating restaurant.</p></div><div class="contact-grid"><div class="contact-card"><h3 style="font:500 26px var(--serif)">Project location</h3><p>12 Rue de la Douceur<br>69002 Lyon, France <span class="fiction">(fictional)</span></p><p>Tuesday–Sunday<br>12:00–15:00 · 18:30–23:00</p><p>Phone: +33 4 65 71 00 12<br>Email: hello@dulcisinfundo.example</p><a class="button" href="mailto:hello@dulcisinfundo.example?subject=Reservation%20enquiry">Request a reservation</a></div><div class="contact-card"><h3 style="font:500 26px var(--serif)">A note on the concept</h3><p>Dulcis in Fundo is a fictional restaurant created for a university assignment. The Lyon address, phone number, email and chef identity are placeholders for the project and should be replaced if the restaurant becomes real.</p><p>Map intentionally omitted so a fictional address is not presented as a verified location.</p></div></div></section>
+</main><footer><span>DULCIS IN FUNDO · Every mood deserves a flavor.</span><span>Fictional university project · <a href="servis.html">Staff service management</a></span></footer>
 <script>
-// Paste only the YouTube video ID here (the part after "v=")
-const YOUTUBE_ID = "";
-
-const FALLBACK_IMAGES = {
-  "outside": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80",
-  "inside-dining": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80",
-  "inside-kitchen": "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=800&q=80",
-  "mango-salad": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80",
-  "lemon-chicken": "https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=800&q=80",
-  "passion-tart": "https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=800&q=80",
-  "pumpkin-soup": "https://images.unsplash.com/photo-1476718406336-bb5a9690ee2a?auto=format&fit=crop&w=800&q=80",
-  "mushroom-risotto": "https://images.unsplash.com/photo-1476124369491-e7addf5db371?auto=format&fit=crop&w=800&q=80",
-  "panna-cotta": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=800&q=80",
-  "tomato-soup": "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80",
-  "beef-bowl": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80",
-  "berry-sorbet": "https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&fit=crop&w=800&q=80",
-  "lentil-soup": "https://images.unsplash.com/photo-1604152135912-04a022e23696?auto=format&fit=crop&w=800&q=80",
-  "lasagna": "https://images.unsplash.com/photo-1574894709920-11b28e7367e3?auto=format&fit=crop&w=800&q=80",
-  "souffle": "https://images.unsplash.com/photo-1470124182917-cc6e71b22ecc?auto=format&fit=crop&w=800&q=80"
-};
-
-const MOOD_SUGGESTIONS = {
-  All: "Select any mood above to highlight matching courses and see a tailored evening suggestion.",
-  Happy: "Happy Pairing: Mango Salad (€9) + Lemon Chicken (€19) + Passion Fruit Tart (€8) — bright, sunny citrus notes.",
-  Calm: "Calm Pairing: Pumpkin Soup (€9) + Mushroom Risotto (€18) + Vanilla Panna Cotta (€8) — smooth, unhurried comfort.",
-  Energetic: "Energetic Pairing: Spicy Tomato Soup (€9) + Chilli Beef Bowl (€21) + Berry Sorbet (€7) — bold spice and crisp freshness.",
-  Cozy: "Cozy Pairing: Lentil Soup (€8) + Homemade Lasagna (€18) + Chocolate Soufflé (€10) — warm hearth flavors for chilly evenings."
-};
-
-const MENU = [
-  ["Happy","#f2c230",[["mango-salad","Mango Salad","Ripe mango, crisp greens and lime dressing",9],["lemon-chicken","Lemon Chicken","Roast chicken with lemon and herbs",19],["passion-tart","Passion Fruit Tart","Buttery pastry with a bright fruit cream",8]]],
-  ["Calm","#4a90c2",[["pumpkin-soup","Pumpkin Soup","Silky pumpkin with a hint of nutmeg",9],["mushroom-risotto","Mushroom Risotto","Creamy rice with forest mushrooms",18],["panna-cotta","Vanilla Panna Cotta","Soft vanilla cream with berry sauce",8]]],
-  ["Energetic","#d64545",[["tomato-soup","Spicy Tomato Soup","Roasted tomatoes with a chilli kick",9],["beef-bowl","Chilli Beef Bowl","Seared beef, rice and crunchy vegetables",21],["berry-sorbet","Berry Sorbet","Sharp and refreshing red fruit ice",7]]],
-  ["Cozy","#ec8a3c",[["lentil-soup","Lentil Soup","A warming bowl with cumin and lemon",8],["lasagna","Homemade Lasagna","Slow-cooked sauce under golden cheese",18],["souffle","Chocolate Soufflé","Warm, light and soft in the middle",10]]]
-];
-
-function renderMenu(selectedMood = "All") {
-  const container = document.getElementById("menuList");
-  const filtered = MENU.filter(([mood]) => selectedMood === "All" || mood === selectedMood);
-
-  container.innerHTML = filtered.map(([mood, colour, dishes]) =>
-    `<h3 class="mood" style="--c:${colour}">${mood}</h3><div class="grid">` +
-    dishes.map(([img, name, text, price]) =>
-      `<article class="card">
-        <div class="photo"><img data-img="${img}" alt="${name}"></div>
-        <div class="info"><h4>${name}</h4><p>${text}</p><p class="price">€${price}</p></div>
-      </article>`
-    ).join("") + "</div>"
-  ).join("");
-
-  applyImages();
-}
-
-function applyImages() {
-  document.querySelectorAll("img[data-img]").forEach(imgEl => {
-    const key = imgEl.dataset.img;
-    const localSrc = "images/" + key + ".jpg";
-    imgEl.src = localSrc;
-    imgEl.onerror = () => {
-      if (FALLBACK_IMAGES[key] && imgEl.src !== FALLBACK_IMAGES[key]) {
-        imgEl.src = FALLBACK_IMAGES[key];
-      }
-    };
-  });
-}
-
-document.querySelectorAll("#moodFilter .mood-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll("#moodFilter .mood-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    const mood = btn.dataset.mood;
-    document.getElementById("moodRec").innerHTML = `<strong>Pairing Suggestion:</strong> ${MOOD_SUGGESTIONS[mood]}`;
-    renderMenu(mood);
-  });
-});
-
-if (YOUTUBE_ID) {
-  document.getElementById("player").innerHTML =
-    `<iframe src="https://www.youtube.com/embed/${YOUTUBE_ID}" title="Dulcis in Fundo promotional video" allowfullscreen></iframe>`;
-}
-
-renderMenu("All");
-</script>
-</body>
-</html>
+const VIDEO_URL="";
+const dishes=[
+{mood:"Happiness",name:"Apricot & burrata",desc:"Ripe apricot, creamy burrata, basil, toasted pistachio and lemon oil.",price:13,img:"photo-1547592180-85f173990554"},
+{mood:"Happiness",name:"Honey-glazed chicken",desc:"Roast chicken, spring peas, thyme jus and crisp potatoes.",price:24,img:"photo-1598103442097-8b74394b95c6"},
+{mood:"Comfort",name:"Slow onion soup",desc:"Caramelised onion, thyme broth, sourdough and melted comté.",price:12,img:"photo-1476718406336-bb5a9690ee2a"},
+{mood:"Comfort",name:"Wild mushroom risotto",desc:"Carnaroli rice, roasted mushrooms, parmesan and parsley oil.",price:23,img:"photo-1476124369491-e7addf5db371"},
+{mood:"Romance",name:"Rose-kissed beetroot",desc:"Roasted beetroot, whipped chèvre, orange and toasted hazelnut.",price:14,img:"photo-1512621776951-a57141f2eefd"},
+{mood:"Romance",name:"Dark chocolate fondant",desc:"Warm chocolate centre, crème fraîche and red berries.",price:12,img:"photo-1488477181946-6428a0291777"},
+{mood:"Energy",name:"Chilli citrus prawns",desc:"Seared prawns, fennel, orange, chilli and herb salad.",price:17,img:"photo-1559737558-2f5a35f4523b"},
+{mood:"Energy",name:"Pepper-crusted beef",desc:"Seared beef, green peppercorn jus, watercress and fries.",price:29,img:"photo-1544025162-d76694265947"},
+{mood:"Nostalgia",name:"Sunday tomato tart",desc:"Slow-roasted tomato, flaky pastry, mustard and aged cheddar.",price:13,img:"photo-1476124369491-e7addf5db371"},
+{mood:"Nostalgia",name:"Apple tarte fine",desc:"Thin-baked apple, vanilla cream and salted butter caramel.",price:11,img:"photo-1519915028121-7d3463d20b13"},
+{mood:"Discovery",name:"Charred cauliflower",desc:"Smoky cauliflower, tahini, pomegranate and coriander.",price:15,img:"photo-1512621776951-a57141f2eefd"},
+{mood:"Discovery",name:"Lemon verbena panna cotta",desc:"Silken cream, lemon verbena, poached pear and almond.",price:10,img:"photo-1488477181946-6428a0291777"}];
+const moods=["All moods","Happiness","Comfort","Romance","Energy","Nostalgia","Discovery"];let selected="All moods";
+function render(){document.querySelector("#moodTabs").innerHTML=moods.map(m=>'<button class="mood-tab" aria-pressed="'+(m===selected)+'" data-mood="'+m+'">'+m+'</button>').join("");const list=dishes.filter(d=>selected==="All moods"||d.mood===selected);document.querySelector("#menuGrid").innerHTML=list.map(d=>'<article class="dish"><img loading="lazy" alt="'+d.name+'" src="https://images.unsplash.com/'+d.img+'?auto=format&fit=crop&w=800&q=80"><div class="dish-info"><span class="tag">'+d.mood+'</span><div class="dish-meta"><span>'+d.name+'</span><span class="price">€'+d.price+'</span></div><p>'+d.desc+'</p><span class="tag">Key ingredients · '+d.desc.split(",").slice(0,3).join(",")+'</span></div></article>').join("");document.querySelectorAll(".mood-tab").forEach(b=>b.onclick=()=>{selected=b.dataset.mood;render()})}
+render();if(VIDEO_URL){const f=document.querySelector("#videoFrame");if(/\.mp4($|\?)/i.test(VIDEO_URL)){f.innerHTML='<video controls playsinline preload="metadata" src="'+VIDEO_URL+'"></video>'}else{let id=VIDEO_URL.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/)|vimeo\.com\/)([\w-]+)/);if(id)f.innerHTML='<iframe title="Dulcis in Fundo promotional film" src="https://www.youtube-nocookie.com/embed/'+id[1]+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>'}}
+</script></body></html>
