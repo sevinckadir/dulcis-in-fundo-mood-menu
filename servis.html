@@ -1,247 +1,43 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dulcis in Fundo | Service Management</title>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#35111f"><title>Service desk | Dulcis in Fundo</title><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#2b1e2f;--cream:#fbf5ea;--gold:#c8912e;--card:#fff;--free:#1f7a4c;--free-bg:#e7f5ed;--busy:#b83227;--busy-bg:#fdeceb;--bill:#a97612;--bill-bg:#fff6df}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Georgia,serif;background:var(--cream);color:var(--ink);padding:24px}
-.wrap{max-width:1160px;margin:0 auto}
-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px}
-header a{color:var(--ink);font-weight:bold}
-.badge{background:#f3e7cf;padding:6px 12px;border-radius:999px;font-size:.85rem}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:22px}
-.kpi{background:var(--card);border-radius:12px;padding:14px;box-shadow:0 3px 10px #0001}
-.kpi span{display:block;font-size:.8rem;color:#665869}
-.kpi b{display:block;font-size:1.5rem;color:var(--gold);margin-top:4px}
-.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:start}
-.panel{background:var(--card);border-radius:14px;padding:18px;box-shadow:0 4px 14px #0001}
-.tables{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
-.t-btn{border:1px solid #ddd;border-radius:10px;padding:12px 8px;cursor:pointer;text-align:center;font-family:Georgia,serif}
-.t-btn.free{background:var(--free-bg);color:var(--free)}
-.t-btn.busy{background:var(--busy-bg);color:var(--busy)}
-.t-btn.bill{background:var(--bill-bg);color:var(--bill)}
-.t-btn.active{outline:3px solid var(--ink)}
-.t-btn strong,.t-btn small{display:block}
-.t-btn small{font-size:.75rem;margin-top:3px}
-label{display:block;font-size:.85rem;margin:12px 0 5px;font-weight:bold}
-select,button.btn{width:100%;padding:9px 11px;border-radius:8px;border:1px solid #d5cbb9;font-family:Georgia,serif;font-size:.92rem}
-button.btn{background:var(--ink);color:var(--cream);border:none;cursor:pointer;margin-top:10px}
-button.btn.gold{background:var(--gold);color:#fff}
-button.btn.soft{background:#6d5b73}
-ul{list-style:none;margin-top:10px}
-li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #e6dfd2;font-size:.9rem}
-.staff{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.staff div{background:#faf6ee;border-radius:8px;padding:8px 10px;font-size:.85rem}
-@media(max-width:860px){.grid{grid-template-columns:1fr}.tables{grid-template-columns:repeat(3,1fr)}}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <header>
-    <div>
-      <h1>Dulcis in Fundo — Service Management</h1>
-      <p style="font-size:.9rem;color:#665869">12 Tables (48 Seats) • Mood Orders • Staff &amp; Turnover Stats</p>
-    </div>
-    <div>
-      <span class="badge" id="dbStatus">Storage: Local (Firebase ready)</span>
-    </div>
-  </header>
-
-  <section class="kpis">
-    <div class="kpi"><span>Occupied Tables</span><b id="kOccupied">0 / 12</b></div>
-    <div class="kpi"><span>Occupancy Rate</span><b id="kRate">0%</b></div>
-    <div class="kpi"><span>Closed Tables</span><b id="kClosed">0</b></div>
-    <div class="kpi"><span>Table Turnover</span><b id="kTurnover">0.00x</b></div>
-    <div class="kpi"><span>Total Revenue</span><b id="kRevenue">€0</b></div>
-  </section>
-
-  <div class="grid">
-    <section class="panel">
-      <h3>Floor Plan</h3>
-      <p style="font-size:.82rem;color:#665869;margin-top:4px">Green: Free • Red: Occupied • Amber: Bill Requested</p>
-      <div class="tables" id="tablesBox"></div>
-
-      <h3 style="margin-top:20px">Service Staff on Duty</h3>
-      <div class="staff" id="staffBox"></div>
-    </section>
-
-    <section class="panel">
-      <h3 id="tTitle">Table 1</h3>
-
-      <label for="moodSel">Guest Mood</label>
-      <select id="moodSel">
-        <option>Happy</option>
-        <option>Calm</option>
-        <option>Energetic</option>
-        <option>Cozy</option>
-      </select>
-
-      <label for="waiterSel">Assigned Server</label>
-      <select id="waiterSel">
-        <option value="Chloe">Chloe (Floor 1)</option>
-        <option value="Lucas">Lucas (Floor 2)</option>
-        <option value="Amelie">Amelie (Floor 3)</option>
-      </select>
-
-      <label for="dishSel">Add Menu Item</label>
-      <select id="dishSel">
-        <option value="Mango Salad|9">Mango Salad (€9)</option>
-        <option value="Lemon Chicken|19">Lemon Chicken (€19)</option>
-        <option value="Passion Fruit Tart|8">Passion Fruit Tart (€8)</option>
-        <option value="Pumpkin Soup|9">Pumpkin Soup (€9)</option>
-        <option value="Mushroom Risotto|18">Mushroom Risotto (€18)</option>
-        <option value="Vanilla Panna Cotta|8">Vanilla Panna Cotta (€8)</option>
-        <option value="Spicy Tomato Soup|9">Spicy Tomato Soup (€9)</option>
-        <option value="Chilli Beef Bowl|21">Chilli Beef Bowl (€21)</option>
-        <option value="Berry Sorbet|7">Berry Sorbet (€7)</option>
-        <option value="Lentil Soup|8">Lentil Soup (€8)</option>
-        <option value="Homemade Lasagna|18">Homemade Lasagna (€18)</option>
-        <option value="Chocolate Soufflé|10">Chocolate Soufflé (€10)</option>
-      </select>
-
-      <button class="btn" id="addBtn">Add Order &amp; Seat Table</button>
-      <button class="btn soft" id="billBtn">Mark Bill Requested</button>
-      <button class="btn gold" id="closeBtn">Settle Bill &amp; Free Table</button>
-
-      <h4 style="margin-top:16px">Current Orders</h4>
-      <ul id="orderList"></ul>
-      <p style="margin-top:10px;font-weight:bold">Table Total: <span id="tTotal">€0</span></p>
-    </section>
-  </div>
-</div>
-
-<script type="module">
-// Optional Firebase Realtime Database configuration
-const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT.firebaseapp.com",
-  databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
-  projectId: "YOUR_PROJECT"
-};
-
-const TABLE_COUNT = 12;
-const SERVERS = ["Chloe", "Lucas", "Amelie"];
-let selectedId = 1;
-let dbRef = null;
-
-let state = {
-  closedCount: 0,
-  closedRevenue: 0,
-  tables: Array.from({ length: TABLE_COUNT }, (_, i) => ({
-    id: i + 1,
-    status: "free",
-    mood: "Happy",
-    server: SERVERS[i % SERVERS.length],
-    orders: []
-  }))
-};
-
-async function initStorage() {
-  if (!firebaseConfig.databaseURL || firebaseConfig.databaseURL.includes("YOUR_PROJECT")) {
-    const raw = localStorage.getItem("dulcis_lyon_service");
-    if (raw) state = JSON.parse(raw);
-    render();
-    return;
-  }
-  const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
-  const { getDatabase, ref, set, onValue } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js");
-  const app = initializeApp(firebaseConfig);
-  const db = getDatabase(app);
-  dbRef = ref(db, "dulcis_lyon_service");
-  document.getElementById("dbStatus").textContent = "Storage: Firebase Realtime DB";
-  onValue(dbRef, snap => {
-    if (snap.exists()) { state = snap.val(); render(); }
-    else { set(dbRef, state); }
-  });
-}
-
-async function saveState() {
-  localStorage.setItem("dulcis_lyon_service", JSON.stringify(state));
-  if (dbRef) {
-    const { set } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js");
-    await set(dbRef, state);
-  }
-  render();
-}
-
-const sumTable = t => (t.orders || []).reduce((s, o) => s + Number(o.price), 0);
-
-function render() {
-  const box = document.getElementById("tablesBox");
-  box.innerHTML = "";
-  let occupied = 0, activeRev = 0;
-
-  state.tables.forEach(t => {
-    if (t.status !== "free") occupied++;
-    activeRev += sumTable(t);
-
-    const btn = document.createElement("button");
-    btn.className = `t-btn ${t.status} ${t.id === selectedId ? "active" : ""}`;
-    const info = t.status === "free" ? "Free" : t.status === "bill" ? "Bill" : `€${sumTable(t)}`;
-    btn.innerHTML = `<strong>T${t.id}</strong><small>${info}</small><small>${t.mood} • ${t.server}</small>`;
-    btn.onclick = () => { selectedId = t.id; syncInputs(); render(); };
-    box.appendChild(btn);
-  });
-
-  document.getElementById("kOccupied").textContent = `${occupied} / ${TABLE_COUNT}`;
-  document.getElementById("kRate").textContent = `${Math.round((occupied / TABLE_COUNT) * 100)}%`;
-  document.getElementById("kClosed").textContent = state.closedCount;
-  document.getElementById("kTurnover").textContent = `${((state.closedCount + occupied) / TABLE_COUNT).toFixed(2)}x`;
-  document.getElementById("kRevenue").textContent = `€${state.closedRevenue + activeRev}`;
-
-  document.getElementById("staffBox").innerHTML = SERVERS.map(name => {
-    const activeTables = state.tables.filter(t => t.server === name && t.status !== "free").map(t => `T${t.id}`);
-    return `<div><b>${name}</b><br><span style="color:#665869">${activeTables.length ? "Tables: " + activeTables.join(", ") : "Available"}</span></div>`;
-  }).join("");
-
-  const cur = state.tables.find(t => t.id === selectedId);
-  document.getElementById("tTitle").textContent = `Table ${cur.id} (${cur.status.toUpperCase()})`;
-  document.getElementById("orderList").innerHTML = (cur.orders || []).length
-    ? cur.orders.map(o => `<li><span>${o.name}</span><b>€${o.price}</b></li>`).join("")
-    : `<li style="color:#777">No active items</li>`;
-  document.getElementById("tTotal").textContent = `€${sumTable(cur)}`;
-}
-
-function syncInputs() {
-  const cur = state.tables.find(t => t.id === selectedId);
-  document.getElementById("moodSel").value = cur.mood;
-  document.getElementById("waiterSel").value = cur.server;
-}
-
-document.getElementById("moodSel").onchange = e => {
-  state.tables.find(t => t.id === selectedId).mood = e.target.value;
-  saveState();
-};
-document.getElementById("waiterSel").onchange = e => {
-  state.tables.find(t => t.id === selectedId).server = e.target.value;
-  saveState();
-};
-document.getElementById("addBtn").onclick = () => {
-  const [name, price] = document.getElementById("dishSel").value.split("|");
-  const cur = state.tables.find(t => t.id === selectedId);
-  cur.status = "busy";
-  cur.orders = cur.orders || [];
-  cur.orders.push({ name, price: Number(price) });
-  saveState();
-};
-document.getElementById("billBtn").onclick = () => {
-  const cur = state.tables.find(t => t.id === selectedId);
-  if ((cur.orders || []).length) { cur.status = "bill"; saveState(); }
-};
-document.getElementById("closeBtn").onclick = () => {
-  const cur = state.tables.find(t => t.id === selectedId);
-  const total = sumTable(cur);
-  if (total > 0) { state.closedRevenue += total; state.closedCount += 1; }
-  cur.status = "free";
-  cur.orders = [];
-  saveState();
-};
-
-syncInputs();
-initStorage();
-</script>
-</body>
-</html>
+:root{--wine:#35111f;--cream:#f6f0e7;--paper:#fffdf9;--gold:#b58b54;--text:#321723;--muted:#796e70;--line:#e8ded2;--green:#317052;--red:#a64242;--amber:#986a20;--blue:#4b6680}*{box-sizing:border-box}body{margin:0;background:#f1ece5;color:var(--text);font:14px/1.5 "DM Sans",Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.top{background:var(--wine);color:white;padding:14px 26px;display:flex;align-items:center;justify-content:space-between;gap:20px}.top a{color:#f7ebdf;text-decoration:none}.top strong{font:500 21px "Playfair Display",Georgia,serif}.status{font-size:12px;color:#e7d5bc}.shell{max-width:1440px;margin:auto;padding:25px}.nav{display:flex;gap:9px;margin:0 0 19px;flex-wrap:wrap}.nav button,.btn{border:0;background:var(--wine);color:white;border-radius:5px;padding:10px 14px}.nav button[aria-current=true]{background:var(--gold);color:#251a16}.btn.secondary{background:#eee4d7;color:var(--wine)}.btn.danger{background:#9b4747}.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:11px;margin-bottom:17px}.kpi,.panel{background:var(--paper);border:1px solid var(--line);border-radius:8px}.kpi{padding:15px}.kpi span{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em}.kpi b{display:block;font:500 25px "Playfair Display",Georgia,serif;margin-top:7px}.layout{display:grid;grid-template-columns:minmax(350px,1.2fr) minmax(340px,.8fr);gap:16px;align-items:start}.panel{padding:18px;margin-bottom:15px}.panel h2,.panel h3{margin:0 0 5px;font:500 22px "Playfair Display",Georgia,serif}.muted{color:var(--muted);font-size:12px}.legend{display:flex;gap:12px;flex-wrap:wrap;margin:13px 0}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.floor{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.table{position:relative;border:1px solid var(--line);border-radius:7px;text-align:left;padding:11px 9px;min-height:98px;background:#f1f7f2;color:var(--text)}.table.occupied{background:#fbefed;border-color:#e7c8c2}.table.reserved{background:#fff5e4;border-color:#ead7aa}.table.cleaning{background:#eef2f7;border-color:#c8d2df}.table.selected{outline:3px solid var(--gold)}.table strong{font-size:14px}.table small{display:block;color:var(--muted);margin-top:4px}.table .money{font-weight:700;color:var(--wine)}.row{display:flex;gap:9px;align-items:end;flex-wrap:wrap}.field{flex:1;min-width:130px}.field.full{flex-basis:100%}label{display:block;font-weight:600;font-size:12px;margin:12px 0 5px}input,select,textarea{width:100%;border:1px solid #d8cfc4;border-radius:5px;padding:9px;background:white;color:var(--text)}textarea{min-height:58px;resize:vertical}.orderline{display:grid;grid-template-columns:1fr 70px auto;gap:6px;align-items:center;margin:9px 0;padding-bottom:9px;border-bottom:1px solid var(--line)}.orderline small{display:block;color:var(--muted)}.orderline input{padding:6px}.totals{border-top:1px solid var(--line);padding-top:10px;margin-top:13px}.totalrow{display:flex;justify-content:space-between;padding:3px 0}.totalrow.final{font-size:17px;font-weight:700}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions .btn{flex:1;min-width:125px}.stafflist{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.staffitem{border:1px solid var(--line);padding:11px;border-radius:5px}.badge{display:inline-block;background:#eee6da;color:var(--wine);font-size:10px;padding:3px 7px;border-radius:20px}.view[hidden]{display:none}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#2c1a20;color:white;padding:11px 18px;border-radius:5px;z-index:20;box-shadow:0 5px 20px #0003}.history{width:100%;border-collapse:collapse;font-size:12px}.history th,.history td{padding:9px;border-bottom:1px solid var(--line);text-align:left}.error{background:#fae8e5;color:#792d29;padding:10px;border-radius:4px}@media(max-width:1000px){.kpis{grid-template-columns:repeat(3,1fr)}.layout{grid-template-columns:1fr}}@media(max-width:560px){.shell{padding:13px}.top{padding:12px 15px}.top strong{font-size:17px}.kpis{grid-template-columns:repeat(2,1fr)}.floor{grid-template-columns:repeat(3,1fr)}.panel{padding:13px}.stafflist{grid-template-columns:1fr}.orderline{grid-template-columns:1fr 62px auto}}
+</style></head><body>
+<header class="top"><strong>DULCIS IN FUNDO <span style="font:12px 'DM Sans';color:#d9bd92">/ SERVICE DESK</span></strong><div><a href="index.html">← Restaurant website</a>　<span class="status" id="storageStatus">Starting local storage…</span></div></header>
+<main class="shell"><nav class="nav" aria-label="Dashboard sections"><button data-view="dashboard" aria-current="true">Service floor</button><button data-view="employees">Team</button><button data-view="history">Service history</button><button id="resetDemo" class="secondary">Reset demo data</button></nav>
+<section class="view" id="view-dashboard"><div class="kpis">
+<div class="kpi"><span>Total tables</span><b id="kTables">12</b></div><div class="kpi"><span>Occupied</span><b id="kOccupied">0</b></div><div class="kpi"><span>Guests seated</span><b id="kGuests">0</b></div><div class="kpi"><span>Open checks</span><b id="kOrders">0</b></div><div class="kpi"><span>Today's revenue</span><b id="kRevenue">€0.00</b></div><div class="kpi"><span>Servers on duty</span><b id="kServers">3</b></div></div>
+<div class="layout"><div><section class="panel"><h2>Dining room</h2><p class="muted">12 tables · 48 seats · select a table to manage its service.</p><div class="legend"><span><i class="dot" style="background:#71a888"></i>Available</span><span><i class="dot" style="background:#cd7970"></i>Occupied</span><span><i class="dot" style="background:#d2ae62"></i>Reserved</span><span><i class="dot" style="background:#7d91a8"></i>Cleaning</span></div><div class="floor" id="floor"></div></section><section class="panel"><h3>Service at a glance</h3><div class="row"><div class="field"><span class="muted">Completed services today</span><div id="turnover">0</div></div><div class="field"><span class="muted">Avg. occupancy duration</span><div id="avgDuration">—</div></div><div class="field"><span class="muted">Revenue / completed table</span><div id="revPerTable">—</div></div></div><p class="muted">Statistics use recorded activity on this device, for today only.</p></section></div>
+<div><section class="panel"><h2 id="tableTitle">Choose a table</h2><p class="muted" id="tableHint">Select a table card to begin.</p><div class="row"><div class="field"><label for="guestCount">Guests</label><input id="guestCount" type="number" min="1" max="8" value="2"></div><div class="field"><label for="mood">Guest mood</label><select id="mood"><option>Happiness</option><option>Comfort</option><option>Romance</option><option>Energy</option><option>Nostalgia</option><option>Discovery</option></select></div></div><div class="row"><div class="field"><label for="employee">Assigned server</label><select id="employee"></select></div><div class="field"><label for="tableStatus">Status</label><select id="tableStatus"><option value="available">Available</option><option value="occupied">Occupied</option><option value="reserved">Reserved</option><option value="cleaning">Cleaning</option></select></div></div><label for="menuItem">Menu item</label><div class="row"><div class="field"><select id="menuItem"></select></div><button class="btn" id="addItem">Add item</button></div><div id="orderItems"></div><label for="notes">Order notes / special requests</label><textarea id="notes" placeholder="Allergies, preparation notes, guest requests…"></textarea><div class="totals"><div class="totalrow"><span>Subtotal</span><b id="subtotal">€0.00</b></div><div class="totalrow"><span>Service charge</span><span>0% (not applied)</span></div><div class="totalrow"><span>Tax</span><span>Included in menu price</span></div><div class="totalrow final"><span>Bill total</span><b id="billTotal">€0.00</b></div></div><div class="actions"><button class="btn secondary" id="requestPayment">Request payment</button><button class="btn" id="payClose">Record payment & close</button></div></section></div></div></section>
+<section class="view" id="view-employees" hidden><section class="panel"><h2>Team management</h2><p class="muted">Eight planned employees, with three servers available for floor assignment.</p><div class="stafflist" id="staff"></div></section></section>
+<section class="view" id="view-history" hidden><section class="panel"><h2>Today's service history</h2><p class="muted">Payments and duration statistics recorded in this browser.</p><div style="overflow:auto"><table class="history"><thead><tr><th>Closed</th><th>Table</th><th>Guests</th><th>Server</th><th>Duration</th><th>Paid</th><th>Amount</th></tr></thead><tbody id="history"></tbody></table></div></section></section>
+<div id="toast" class="toast" role="status" hidden></div></main>
+<script>
+"use strict";
+const STORAGE_KEY="dulcis_service_v2", TABLES=12, MAX_SEATS=4;
+const menu=[["Apricot & burrata",13],["Honey-glazed chicken",24],["Slow onion soup",12],["Wild mushroom risotto",23],["Rose-kissed beetroot",14],["Dark chocolate fondant",12],["Chilli citrus prawns",17],["Pepper-crusted beef",29],["Sunday tomato tart",13],["Apple tarte fine",11],["Charred cauliflower",15],["Lemon verbena panna cotta",10]];
+const employees=[{name:"Gülsev",role:"Chef-owner",service:false},{name:"Émile",role:"Sous-chef",service:false},{name:"Nora",role:"Pastry chef",service:false},{name:"Theo",role:"Kitchen assistant",service:false},{name:"Chloé",role:"Server",service:true},{name:"Lucas",role:"Server",service:true},{name:"Amélie",role:"Server",service:true},{name:"Camille",role:"Host",service:false}];
+const day=()=>new Date().toISOString().slice(0,10), money=n=>"€"+Number(n||0).toFixed(2);
+function initial(){return {date:day(),tables:Array.from({length:TABLES},(_,i)=>({id:i+1,seats:i<4?2:4,status:"available",guests:0,mood:"Happiness",employee:"Chloé",items:[],notes:"",openedAt:null})),payments:[]}}
+let state;let selected=null;let toastTimer;
+function load(){try{let x=JSON.parse(localStorage.getItem(STORAGE_KEY));if(!x||!Array.isArray(x.tables)||x.tables.length!==TABLES)throw Error("invalid");if(x.date!==day()){x.date=day();x.payments=[]}state=x;document.querySelector("#storageStatus").textContent="Local storage · this browser only"}catch(e){state=initial();document.querySelector("#storageStatus").textContent="Local storage · new session"}}
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));document.querySelector("#storageStatus").textContent="Saved on this device · not cloud-synced"}catch(e){notify("Could not save data. Browser storage may be full.");}}
+const table=id=>state.tables.find(t=>t.id===id), total=t=>t.items.reduce((s,i)=>s+i.price*i.qty,0);
+function notify(msg){let el=document.querySelector("#toast");el.textContent=msg;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,2800)}
+function renderFloor(){let box=document.querySelector("#floor");box.replaceChildren();state.tables.forEach(t=>{let b=document.createElement("button");b.className="table "+t.status+(t.id===selected?" selected":"");b.setAttribute("aria-pressed",String(t.id===selected));b.innerHTML="<strong>Table "+t.id+"</strong><small>"+t.seats+" seats · "+t.status+"</small><small>"+(t.status==="occupied"?t.guests+" guests · "+money(total(t)):"")+"</small><small>"+(t.status==="occupied"?t.employee:"")+"</small>";b.onclick=()=>select(t.id);box.append(b)})}
+function renderStaff(){document.querySelector("#staff").innerHTML=employees.map(e=>{let assigned=state.tables.filter(t=>t.status==="occupied"&&t.employee===e.name);return '<div class="staffitem"><b>'+e.name+'</b> <span class="badge">'+e.role+'</span><p class="muted">'+(e.service?"Floor assignment · "+(assigned.length?assigned.map(t=>"T"+t.id).join(", "):"Available"):"Kitchen / reception team")+'</p></div>'}).join("")}
+function renderHistory(){let p=state.payments;document.querySelector("#history").innerHTML=p.length?p.slice().reverse().map(x=>"<tr><td>"+new Date(x.closedAt).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+"</td><td>T"+x.tableId+"</td><td>"+x.guests+"</td><td>"+x.employee+"</td><td>"+duration(x.durationMs)+"</td><td>Paid</td><td>"+money(x.amount)+"</td></tr>").join(""):'<tr><td colspan="7">No services completed today.</td></tr>'}
+function duration(ms){if(!ms)return "—";let n=Math.round(ms/60000);return n<60?n+" min":Math.floor(n/60)+" h "+n%60+" min"}
+function renderKpis(){let occupied=state.tables.filter(t=>t.status==="occupied");let revenue=state.payments.reduce((s,p)=>s+p.amount,0);document.querySelector("#kTables").textContent=TABLES;document.querySelector("#kOccupied").textContent=occupied.length;document.querySelector("#kGuests").textContent=occupied.reduce((s,t)=>s+t.guests,0);document.querySelector("#kOrders").textContent=occupied.length;document.querySelector("#kRevenue").textContent=money(revenue);document.querySelector("#kServers").textContent=employees.filter(e=>e.service).length;document.querySelector("#turnover").textContent=state.payments.length;let avg=state.payments.length?state.payments.reduce((s,p)=>s+p.durationMs,0)/state.payments.length:null;document.querySelector("#avgDuration").textContent=avg?duration(avg):"—";document.querySelector("#revPerTable").textContent=state.payments.length?money(revenue/state.payments.length):"—"}
+function renderOrder(){let t=selected?table(selected):null;document.querySelector("#tableTitle").textContent=t?"Table "+t.id+" · "+t.status:"Choose a table";document.querySelector("#tableHint").textContent=t?(t.status==="occupied"?"Opened "+new Date(t.openedAt).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+" · "+t.seats+" seats":"Set status to Occupied to start service."):"Select a table card to begin.";for(const id of ["guestCount","mood","employee","tableStatus","notes","menuItem","addItem","requestPayment","payClose"])document.getElementById(id).disabled=!t;
+if(!t){document.querySelector("#orderItems").innerHTML="";document.querySelector("#subtotal").textContent=money(0);document.querySelector("#billTotal").textContent=money(0);return}
+document.querySelector("#guestCount").value=t.guests||1;document.querySelector("#guestCount").max=t.seats;document.querySelector("#mood").value=t.mood;document.querySelector("#employee").value=t.employee;document.querySelector("#tableStatus").value=t.status;document.querySelector("#notes").value=t.notes||"";
+document.querySelector("#orderItems").innerHTML=t.items.length?t.items.map((it,i)=>'<div class="orderline"><div><b>'+it.name+'</b><small>'+money(it.price)+' each</small></div><input aria-label="Quantity for '+it.name+'" type="number" min="1" max="99" value="'+it.qty+'" data-qty="'+i+'"><button class="btn danger" data-remove="'+i+'" aria-label="Remove '+it.name+'">×</button></div>').join(""):'<p class="muted">No items added yet.</p>';
+document.querySelectorAll("[data-qty]").forEach(el=>el.onchange=()=>{let q=Math.max(1,Math.min(99,Number(el.value)||1));t.items[Number(el.dataset.qty)].qty=q;save();render()});document.querySelectorAll("[data-remove]").forEach(el=>el.onclick=()=>{t.items.splice(Number(el.dataset.remove),1);save();render()});document.querySelector("#subtotal").textContent=money(total(t));document.querySelector("#billTotal").textContent=money(total(t))}
+function render(){renderFloor();renderOrder();renderKpis();renderStaff();renderHistory()}
+function select(id){selected=id;render()}
+function setStatus(t,status){if(status==="occupied"&&t.status!=="occupied"){let guests=Number(document.querySelector("#guestCount").value);if(!Number.isInteger(guests)||guests<1||guests>t.seats){notify("Guest count must be 1–"+t.seats+" for this table.");return}t.guests=guests;t.openedAt=Date.now()}if(status==="available"&&t.status==="occupied"&&t.items.length){notify("Record payment before freeing a table with an open bill.");document.querySelector("#tableStatus").value="occupied";return}if(status!=="occupied")t.guests=0;t.status=status;if(status!=="occupied")t.openedAt=null;save();render()}
+function init(){load();document.querySelector("#employee").innerHTML=employees.filter(e=>e.service).map(e=>'<option>'+e.name+'</option>').join("");document.querySelector("#menuItem").innerHTML=menu.map((m,i)=>'<option value="'+i+'">'+m[0]+' · '+money(m[1])+'</option>').join("");render();document.querySelectorAll(".nav button[data-view]").forEach(b=>b.onclick=()=>{document.querySelectorAll(".nav button[data-view]").forEach(x=>x.setAttribute("aria-current",String(x===b)));document.querySelectorAll(".view").forEach(v=>v.hidden=v.id!=="view-"+b.dataset.view)});document.querySelector("#tableStatus").onchange=e=>selected&&setStatus(table(selected),e.target.value);document.querySelector("#guestCount").onchange=()=>{let t=table(selected);if(t&&t.status==="occupied"){let n=Number(document.querySelector("#guestCount").value);if(Number.isInteger(n)&&n>0&&n<=t.seats){t.guests=n;save();render()}else notify("Guest count must fit the selected table.")}};document.querySelector("#mood").onchange=e=>{let t=table(selected);if(t){t.mood=e.target.value;save();render()}};document.querySelector("#employee").onchange=e=>{let t=table(selected);if(t){t.employee=e.target.value;save();render()}};document.querySelector("#notes").onchange=e=>{let t=table(selected);if(t){t.notes=e.target.value.slice(0,500);save();render()}};document.querySelector("#addItem").onclick=()=>{let t=table(selected);if(!t)return;if(t.status!=="occupied"){notify("Set this table to Occupied before adding an order.");return}let m=menu[Number(document.querySelector("#menuItem").value)],existing=t.items.find(x=>x.name===m[0]);if(existing)existing.qty=Math.min(99,existing.qty+1);else t.items.push({name:m[0],price:m[1],qty:1});save();render();notify("Item added to Table "+t.id)};document.querySelector("#requestPayment").onclick=()=>{let t=table(selected);if(t&&t.status==="occupied"){if(!t.items.length){notify("Add at least one menu item before requesting payment.");return}notify("Payment requested for Table "+t.id+" · "+money(total(t)))}};document.querySelector("#payClose").onclick=()=>{let t=table(selected);if(!t||t.status!=="occupied")return;if(!t.items.length){notify("The bill is empty.");return}if(!confirm("Record payment of "+money(total(t))+" and close Table "+t.id+"?"))return;state.payments.push({tableId:t.id,guests:t.guests,employee:t.employee,amount:total(t),durationMs:t.openedAt?Date.now()-t.openedAt:0,closedAt:new Date().toISOString()});t.items=[];t.notes="";t.status="cleaning";t.guests=0;t.openedAt=null;save();render();notify("Payment recorded. Table "+t.id+" is ready for cleaning.")};document.querySelector("#resetDemo").onclick=()=>{if(!confirm("Clear this browser's demonstration tables and payment history?"))return;state=initial();save();selected=null;render();notify("Demo data cleared.")}}
+init();window.addEventListener("storage",e=>{if(e.key===STORAGE_KEY){load();render()}});
+</script></body></html>
