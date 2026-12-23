@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /dulcisInFundo/{document=**} {
+      // Classroom demonstration: only signed-in users can access service data.
+      // Restrict this further to approved staff accounts before real-world use.
+      allow read, write: if request.auth != null;
+    }
+  }
+}
